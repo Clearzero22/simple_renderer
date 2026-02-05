@@ -1,0 +1,23 @@
+[package]
+name = "terminal_emulator"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+alacritty_terminal = { path = "../alacritty_terminal" }
+winit = "0.30"
+glow = "0.14"
+serde = { version = "1.0", features = ["derive"] }
+flume = "0.11"
+
+[target.'cfg(not(any(target_os = "macos", target_os = "windows")))'.dependencies]
+glutin-winit = "0.5"
+glutin_egl_sys = "0.7"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+glutin-winit = "0.5"
+glutin = "0.32"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+glutin-winit = "0.5"
+glutin = "0.32"
